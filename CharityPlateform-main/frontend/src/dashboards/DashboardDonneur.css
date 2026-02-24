@@ -1,0 +1,408 @@
+/* Container principal */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  background-color: #f0f2f5;
+}
+
+/* Menu latéral */
+.sidebar {
+  width: 200px;
+  background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-item {
+  cursor: pointer;
+  padding: 12px 15px;
+  border-radius: 8px;
+  color: #bdc3c7;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.sidebar-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transform: translateX(5px);
+}
+
+.sidebar-item.active {
+  background-color: #3498db;
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3);
+}
+
+/* Contenu principal */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+  background-color: #f0f2f5;
+}
+
+.dashboard-title {
+  margin-bottom: 30px;
+  color: #2c3e50;
+  font-size: 28px;
+  font-weight: 600;
+  border-bottom: 3px solid #3498db;
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+.main-content h3 {
+  color: #2c3e50;
+  font-size: 22px;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+/* Loading state */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 18px;
+  color: #7f8c8d;
+}
+
+/* Tableau */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.table th {
+  border: none;
+  padding: 15px;
+  text-align: left;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.table td {
+  border: none;
+  border-bottom: 1px solid #ecf0f1;
+  padding: 15px;
+  color: #2c3e50;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Badge montant */
+.montant-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  color: #27ae60;
+  background-color: #d5f4e6;
+  display: inline-block;
+  font-size: 13px;
+}
+
+/* ===== CARTES ASSOCIATIONS & BÉNÉFICIAIRES ===== */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  padding: 10px 0;
+}
+
+.assoc-card, .benef-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+.assoc-card::before, .benef-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+}
+
+.assoc-card:hover, .benef-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* En-tête de la carte */
+.card-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.card-header h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header h4::before {
+  content: '';
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Corps de la carte */
+.card-body {
+  padding: 16px 24px 24px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px dashed #f0f0f0;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 12px;
+  color: #95a5a6;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-label svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+}
+
+.info-value {
+  font-size: 14px;
+  color: #2c3e50;
+  font-weight: 500;
+  text-align: right;
+  word-break: break-word;
+  max-width: 60%;
+}
+
+/* Badge de statut */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.active {
+  background-color: #d5f4e6;
+  color: #27ae60;
+}
+
+.status-badge.blocked {
+  background-color: #fde8e8;
+  color: #e74c3c;
+}
+
+/* Montant highlight */
+.montant-highlight {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.montant-highlight .info-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.montant-highlight .info-value {
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* Footer de la carte */
+.card-footer {
+  padding: 12px 24px;
+  background-color: #f8f9fa;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-footer span {
+  font-size: 11px;
+  color: #95a5a6;
+}
+
+.view-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Message aucun résultat */
+.no-results, .empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.no-results p, .empty-state p {
+  color: #95a5a6;
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 60px;
+    padding: 20px 10px;
+  }
+  
+  .sidebar-item {
+    padding: 10px;
+    font-size: 12px;
+    text-align: center;
+  }
+  
+  .sidebar-item span {
+    display: none;
+  }
+  
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .main-content {
+    padding: 20px;
+  }
+}
+/* Correction pour le header de la carte bénéficiaire */
+.card-header {
+  display: flex; /* Ajout pour aligner nom et % */
+  justify-content: space-between; /* Sépare le nom et le % */
+  align-items: center;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  background-color: #f8f9fa; /* Fond gris clair pour la bande */
+}
+
+.card-header h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.percentage-badge {
+  background-color: #27ae60; /* Vert pour le pourcentage */
+  color: white;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+/* Style du bouton moderne "Faire un don" */
+.btn-modern-don {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* Espace entre l'icône et le texte */
+  background: linear-gradient(135deg, #667eea 0%, #4b71a2 100%); /* Dégradé moderne Violet/Bleu */
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 50px; /* Forme "pilule" */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4); /* Ombre douce */
+  margin-top: 15px;
+  width: 100%; /* Pour prendre toute la largeur de la carte */
+}
+
+.btn-modern-don:hover {
+  transform: translateY(-2px); /* Petit effet de levée au survol */
+  box-shadow: 0 6px 20px rgba(118, 75, 162, 0.6); /* Ombre plus prononcée */
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%); /* Couleur légèrement plus foncée */
+}
+
+.btn-modern-don:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(118, 75, 162, 0.4);
+}
+
+/* Animation de l'icône au survol */
+.btn-modern-don:hover .icon-coeur {
+  animation: battement 0.6s infinite;
+}
+
+@keyframes battement {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}

@@ -1,0 +1,415 @@
+.register-page-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e0f7ff 0%, #b3e5fc 100%);
+  padding: 20px;
+}
+
+.register-content-wrapper {
+  display: flex;
+  max-width: 1100px;
+  width: 100%;
+  background: white;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(2, 119, 189, 0.3);
+  min-height: 650px;
+}
+
+/* Info Section (Left) */
+.register-info-section {
+  flex: 1;
+  background: linear-gradient(135deg, #0288d1 0%, #01579b 100%);
+  padding: 60px 40px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.register-info-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.info-content {
+  position: relative;
+  z-index: 1;
+}
+
+.info-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.info-content h1 {
+  font-size: 2.8rem;
+  margin: 0 0 20px 0;
+  font-weight: 700;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.info-content p {
+  font-size: 1.2rem;
+  margin: 0 0 40px 0;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+.benefits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.benefits-list li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  animation: fadeInLeft 0.6s ease backwards;
+}
+
+.benefits-list li:nth-child(1) { animation-delay: 0.2s; }
+.benefits-list li:nth-child(2) { animation-delay: 0.4s; }
+.benefits-list li:nth-child(3) { animation-delay: 0.6s; }
+.benefits-list li:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.check-icon {
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* Form Section (Right) */
+.register-form-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 40px;
+  background: white;
+}
+
+.register-form-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.register-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.register-icon {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.register-header h2 {
+  font-size: 2rem;
+  color: #0277bd;
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+.register-header p {
+  font-size: 1rem;
+  color: #666;
+  margin: 0;
+}
+
+/* Form Styles */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #0277bd;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group label .icon {
+  font-size: 1.2rem;
+}
+
+.form-group input {
+  padding: 14px 18px;
+  border: 2px solid #b3e5fc;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #f8fdff;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #0288d1;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(2, 136, 209, 0.1);
+  transform: translateY(-2px);
+}
+
+.form-group input::placeholder {
+  color: #aaa;
+}
+
+.password-hint {
+  font-size: 0.85rem;
+  color: #666;
+  font-style: italic;
+  margin-top: -4px;
+}
+
+/* Error Message */
+.error-message {
+  background: #ffebee;
+  color: #c62828;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border-left: 4px solid #c62828;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.error-icon {
+  font-size: 1.2rem;
+}
+
+/* Register Button */
+.register-btn {
+  background: linear-gradient(135deg, #0288d1 0%, #01579b 100%);
+  color: white;
+  border: none;
+  padding: 16px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(2, 136, 209, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.register-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(2, 136, 209, 0.5);
+}
+
+.register-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.register-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Register Footer */
+.register-footer {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 2px solid #e1f5fe;
+}
+
+.register-footer p {
+  color: #666;
+  margin: 0 0 10px 0;
+  font-size: 0.95rem;
+}
+
+.login-link {
+  color: #0288d1;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.login-link:hover {
+  color: #01579b;
+  transform: translateX(5px);
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .register-content-wrapper {
+    flex-direction: column;
+    max-width: 500px;
+  }
+
+  .register-info-section {
+    padding: 40px 30px;
+    min-height: auto;
+  }
+
+  .info-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .info-content p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+  }
+
+  .benefits-list li {
+    font-size: 1rem;
+  }
+
+  .register-form-section {
+    padding: 40px 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-page-container {
+    padding: 10px;
+  }
+
+  .register-content-wrapper {
+    border-radius: 20px;
+  }
+
+  .register-info-section {
+    padding: 30px 20px;
+  }
+
+  .info-icon {
+    font-size: 3rem;
+  }
+
+  .info-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .info-content p {
+    font-size: 1rem;
+  }
+
+  .benefits-list li {
+    font-size: 0.95rem;
+    gap: 10px;
+  }
+
+  .check-icon {
+    width: 25px;
+    height: 25px;
+    font-size: 1rem;
+  }
+
+  .register-form-section {
+    padding: 30px 20px;
+  }
+
+  .register-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .register-icon {
+    font-size: 3rem;
+  }
+
+  .form-group input {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+  }
+
+  .register-btn {
+    padding: 14px 25px;
+    font-size: 1rem;
+  }
+}

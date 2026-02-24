@@ -1,0 +1,118 @@
+/* Container */
+.create-don-container {
+  padding: 40px 20px;
+  max-width: 600px;
+  margin: 50px auto;
+  background: linear-gradient(135deg, #e0f7ff 0%, #b3e5fc 100%);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(2, 119, 189, 0.15);
+  min-height: 400px;
+}
+
+/* Title */
+.create-don-container h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #0277bd;
+  margin-bottom: 30px;
+  font-weight: 700;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Success & Error Messages */
+.success {
+  color: #2e7d32;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.error {
+  color: #c62828;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Form */
+.create-don-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Form Groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #0277bd;
+  font-size: 1rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"] {
+  padding: 12px 15px;
+  border: 2px solid #b3e5fc;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #f8fdff;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus {
+  outline: none;
+  border-color: #0288d1;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(2, 136, 209, 0.1);
+}
+
+/* Submit Button */
+.create-don-container button[type="submit"] {
+  background: linear-gradient(135deg, #0288d1 0%, #01579b 100%);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(2, 136, 209, 0.3);
+}
+
+.create-don-container button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(2, 136, 209, 0.4);
+}
+
+.create-don-container button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .create-don-container {
+    padding: 30px 20px;
+    margin: 30px 10px;
+  }
+
+  .create-don-container h2 {
+    font-size: 1.8rem;
+  }
+
+  .form-group input[type="text"],
+  .form-group input[type="number"] {
+    font-size: 0.95rem;
+  }
+
+  .create-don-container button[type="submit"] {
+    font-size: 1rem;
+    padding: 12px 25px;
+  }
+}

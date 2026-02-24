@@ -1,0 +1,306 @@
+/* =========================
+   Association Details - FINAL (Cards hug content)
+   Fixes:
+   - cards DO NOT stretch to full row width
+   - background matches info length (like your screenshot request)
+   - no overlapping
+   - responsive grid
+   ========================= */
+
+/* Page */
+.assoc-details-page {
+  min-height: 100vh;
+  padding: 28px 18px 70px;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(129, 212, 250, 0.45), transparent 40%),
+    radial-gradient(circle at 90% 20%, rgba(2, 136, 209, 0.22), transparent 45%),
+    linear-gradient(135deg, #e0f7ff 0%, #f5f5f5 100%);
+}
+
+/* Cancel global center alignment coming from .App */
+.assoc-details-page,
+.assoc-details-page * {
+  text-align: left;
+  box-sizing: border-box;
+}
+
+/* Layout shell */
+.assoc-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+/* Loading / errors */
+.assoc-state {
+  max-width: 1100px;
+  margin: 10px auto;
+  font-weight: 800;
+  color: #334155;
+}
+
+.assoc-error-box {
+  max-width: 720px;
+  margin: 40px auto 0;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 12px 30px rgba(2, 80, 140, 0.10);
+}
+
+.assoc-error-box h2 {
+  margin: 0 0 8px 0;
+  color: #b91c1c;
+  font-weight: 950;
+}
+
+.assoc-error-box p {
+  margin: 0;
+  color: #334155;
+  line-height: 1.6;
+  font-weight: 650;
+}
+
+/* Hero */
+.assoc-hero {
+  border-radius: 20px;
+  padding: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #0288d1 0%, #01579b 70%);
+  box-shadow: 0 20px 65px rgba(1, 87, 155, 0.24);
+  position: relative;
+  overflow: hidden;
+}
+
+.assoc-hero::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle, rgba(255,255,255,0.16), transparent 55%);
+  transform: rotate(12deg);
+}
+
+.assoc-hero-badge {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-weight: 900;
+  font-size: 0.9rem;
+}
+
+.assoc-hero-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.assoc-avatar {
+  width: 72px;          /* adjust if you want smaller avatar overall */
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;  /* centers both img and fallback */
+  overflow: hidden;
+  background: #f3f4f6;  /* optional: nice neutral bg */
+}
+.assoc-avatar-img {
+  width: 70%;           /* key: smaller than container */
+  height: 70%;
+  object-fit: contain;  /* no cropping */
+  object-position: center;
+  display: block;
+}
+/* Only show the fallback letter when image is missing/broken */
+
+.assoc-hero-text {
+  min-width: 0;
+}
+/* If you keep the fallback span in the DOM even when logo exists,
+   ensure it doesn't overlay the image when the image loads */
+.assoc-avatar-img:not([style*="display: none"]) + .assoc-avatar-fallback {
+  display: none;
+}
+.assoc-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  font-weight: 950;
+  line-height: 1.15;
+}
+
+.assoc-subtitle {
+  margin: 6px 0 0 0;
+  opacity: 0.92;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+/* Section card */
+.assoc-card {
+  border-radius: 20px;
+  padding: 18px;
+  width: auto;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(2, 136, 209, 0.12);
+  box-shadow: 0 12px 30px rgba(2, 80, 140, 0.10);
+}
+
+.assoc-section-title {
+  margin: 0 0 12px 0;
+  font-size: 1.2rem;
+  font-weight: 950;
+  color: #0f172a;
+}
+
+/* =========================
+   ✅ IMPORTANT PART (Fix your issue)
+   Cards hug content width
+   ========================= */
+.assoc-grid {
+  display: grid;
+  gap: 12px;
+
+  /* Responsive columns, no overlap */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+  /* ✅ key: items don't stretch to full column width */
+  justify-items: start;
+  align-items: start;
+}
+
+/* Info item card */
+.assoc-item {
+  min-width: 0;
+
+  border-radius: 16px;
+  padding: 14px;
+  background: linear-gradient(135deg, rgba(225, 245, 254, 0.70), rgba(255, 255, 255, 0.98));
+  border: 1px solid rgba(148, 163, 184, 0.28);
+
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+
+  /* ✅ key: background width adapts to text */
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* Wide item (ex: Description) */
+.assoc-item-wide {
+  grid-column: 1 / -1;
+  width: 100%; /* wide items should fill */
+}
+
+/* Icon box */
+.assoc-item-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 136, 209, 0.10);
+  flex: 0 0 44px;
+}
+
+/* Text area */
+.assoc-item-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+
+/* Label */
+.assoc-label {
+  display: block;
+  color: #64748b;
+  font-weight: 900;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+/* Value */
+.assoc-value {
+  display: block;
+  color: #0f172a;
+  font-weight: 850;
+  line-height: 1.5;
+
+  /* readable long text (email/phone) */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Actions */
+.assoc-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.assoc-btn {
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 950;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+}
+
+.assoc-btn:hover {
+  transform: translateY(-1px);
+}
+
+.assoc-btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #0288d1, #01579b);
+  box-shadow: 0 16px 36px rgba(1, 87, 155, 0.22);
+}
+
+.assoc-btn-outline {
+  color: #01579b;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(2, 136, 209, 0.25);
+  box-shadow: 0 12px 30px rgba(2, 80, 140, 0.10);
+}
+
+.assoc-btn-disabled {
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  cursor: not-allowed;
+}
+
+/* Buttons full width on small screens */
+@media (max-width: 900px) {
+  .assoc-btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* On small screens, it's nicer if cards take full width */
+  .assoc-grid {
+    justify-items: stretch;
+  }
+
+  .assoc-item {
+    width: 100%;
+  }
+}
